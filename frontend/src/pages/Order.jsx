@@ -308,11 +308,12 @@ function Orders({ goToProducts, refreshCartCount }) {
 
                     {orders.map((order) => {
 
-                        const total = order.products.reduce(
-                            (sum, item) =>
-                                sum +
-                                item.price *
-                                item.quantity,
+                        const total = (order.products || []).reduce(
+                            (sum, item) => {
+                                const price = item.price ?? item.product?.price ?? 0;
+                                const quantity = item.quantity || 1;
+                                return sum + price * quantity;
+                            },
                             0
                         );
 
@@ -352,36 +353,39 @@ function Orders({ goToProducts, refreshCartCount }) {
                                 />
 
 
-                                {order.products.map(
-                                    (item, index) => (
+                                {(order.products || []).map(
+                                    (item, index) => {
+                                        const price = item.price ?? item.product?.price ?? 0;
+                                        const quantity = item.quantity || 1;
 
-                                        <Box
-                                            key={index}
-                                            sx={{
-                                                display: "flex",
-                                                justifyContent:
-                                                    "space-between",
-                                                mb: 1
-                                            }}
-                                        >
+                                        return (
+                                            <Box
+                                                key={index}
+                                                sx={{
+                                                    display: "flex",
+                                                    justifyContent:
+                                                        "space-between",
+                                                    mb: 1
+                                                }}
+                                            >
 
-                                            <Typography>
-                                                {item.product?.name}
-                                                {" "}
-                                                ×
-                                                {" "}
-                                                {item.quantity}
-                                            </Typography>
+                                                <Typography>
+                                                    {item.product?.name}
+                                                    {" "}
+                                                    ×
+                                                    {" "}
+                                                    {quantity}
+                                                </Typography>
 
-                                            <Typography>
-                                                ₹
-                                                {item.price *
-                                                    item.quantity}
-                                            </Typography>
+                                                <Typography>
+                                                    ₹
+                                                    {price *
+                                                        quantity}
+                                                </Typography>
 
-                                        </Box>
-
-                                    )
+                                            </Box>
+                                        );
+                                    }
                                 )}
 
 
