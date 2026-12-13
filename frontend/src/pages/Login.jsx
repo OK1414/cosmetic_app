@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { API_URL } from "../config";
 
 import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
@@ -21,7 +22,7 @@ function Login({ goToHome, goToSignup, goToAdminDashboard }) {
         try {
 
             const res = await fetch(
-                "http://13.203.77.175:3000/login",
+                `${API_URL}/login`,
                 {
                     method: "POST",
 

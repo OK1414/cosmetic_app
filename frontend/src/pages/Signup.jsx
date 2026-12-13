@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { API_URL } from "../config";
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
@@ -20,7 +21,7 @@ function Signup({ goToHome, goToLogin }) {
 
         try {
 
-            const response = await fetch("http://13.203.77.175:3000/signup", {
+            const response = await fetch(`${API_URL}/signup`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "../config";
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
@@ -34,7 +35,7 @@ function AdminOrders({ goToAdminDashboard }) {
                 return;
             }
 
-            const response = await fetch("http://13.203.77.175:3000/getOrder", {
+            const response = await fetch(`${API_URL}/getOrder`, {
                 headers: {
                     Authorization: token
                 }
@@ -58,7 +59,7 @@ function AdminOrders({ goToAdminDashboard }) {
     const handleStatusChange = async (orderId, newStatus) => {
         try {
             const token = localStorage.getItem("token");
-            const response = await fetch(`http://13.203.77.175:3000/updateOrder/${orderId}`, {
+            const response = await fetch(`${API_URL}/updateOrder/${orderId}`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",

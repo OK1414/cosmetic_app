@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "../config";
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
@@ -18,7 +19,7 @@ function AdminUsers({ goToAdminDashboard }) {
 
     const getUsers = async () => {
         try {
-            const response = await fetch("http://13.203.77.175:3000/getUsers");
+            const response = await fetch(`${API_URL}/getUsers`);
             const data = await response.json();
             if (data.is_successful) {
                 setUsers(data.data || []);

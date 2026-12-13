@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "../config";
 
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -32,7 +33,7 @@ function Orders({ goToProducts, refreshCartCount }) {
             }
 
            const response = await fetch(
-    "http://13.203.77.175:3000/getMyOrders",
+    `${API_URL}/getMyOrders`,
     {
                     headers: {
                         Authorization: token
@@ -98,7 +99,7 @@ function Orders({ goToProducts, refreshCartCount }) {
 
 
             const response = await fetch(
-                "http://13.203.77.175:3000/order",
+                `${API_URL}/order`,
                 {
                     method: "POST",
 

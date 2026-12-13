@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"; 
+import { API_URL } from "./config";
  
 import Home from "./pages/Home"; 
 import Login from "./pages/Login"; 
@@ -49,7 +50,7 @@ function App() {
             }
 
             const response = await fetch(
-                "http://13.203.77.175:3000/getCart",
+                `${API_URL}/getCart`,
                 {
                     headers: {
                         Authorization: token

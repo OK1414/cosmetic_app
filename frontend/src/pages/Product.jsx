@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "../config";
 
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -28,7 +29,7 @@ function Product({
 
     const getProducts = async () => {
         try {
-            const response = await fetch("http://13.203.77.175:3000/getProduct");
+            const response = await fetch(`${API_URL}/getProduct`);
             const data = await response.json();
             if (data.is_successful) {
                 setProducts(data.data || []);
@@ -42,7 +43,7 @@ function Product({
 
     const getCategories = async () => {
         try {
-            const response = await fetch("http://13.203.77.175:3000/getCategory");
+            const response = await fetch(`${API_URL}/getCategory`);
             const data = await response.json();
             if (data.is_successful) {
                 setCategories(data.data || []);
@@ -60,7 +61,7 @@ function Product({
                 return;
             }
 
-            const response = await fetch("http://13.203.77.175:3000/addToCart", {
+            const response = await fetch(`${API_URL}/addToCart`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

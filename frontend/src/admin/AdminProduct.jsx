@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "../config";
 
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
@@ -46,7 +47,7 @@ function AdminProduct({ goToAdminDashboard }) {
         try {
 
             const response = await fetch(
-                "http://13.203.77.175:3000/getProduct"
+                `${API_URL}/getProduct`
             );
 
             const data = await response.json();
@@ -82,7 +83,7 @@ function AdminProduct({ goToAdminDashboard }) {
         try {
 
             const response = await fetch(
-                "http://13.203.77.175:3000/getCategory"
+                `${API_URL}/getCategory`
             );
 
             const data = await response.json();
@@ -184,7 +185,7 @@ function AdminProduct({ goToAdminDashboard }) {
 
                 const response = await fetch(
 
-                    `http://13.203.77.175:3000/updateProduct/${editId}`,
+                    `${API_URL}/updateProduct/${editId}`,
 
                     {
                         method: "PUT",
@@ -248,7 +249,7 @@ function AdminProduct({ goToAdminDashboard }) {
             // ======================================
 
             const response = await fetch(
-                "http://13.203.77.175:3000/product",
+                `${API_URL}/product`,
                 {
                     method: "POST",
 
@@ -394,7 +395,7 @@ function AdminProduct({ goToAdminDashboard }) {
 
             const response = await fetch(
 
-                `http://13.203.77.175:3000/deleteProduct/${id}`,
+                `${API_URL}/deleteProduct/${id}`,
 
                 {
                     method: "DELETE",

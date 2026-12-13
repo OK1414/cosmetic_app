@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "../config";
 
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -30,7 +31,7 @@ function Cart({
             }
 
             const response = await fetch(
-                "http://13.203.77.175:3000/getCart",
+                `${API_URL}/getCart`,
                 {
                     headers: {
                         Authorization: token
@@ -64,7 +65,7 @@ function Cart({
         try {
             const token = localStorage.getItem("token");
             const response = await fetch(
-                "http://13.203.77.175:3000/updateCartQuantity",
+                `${API_URL}/updateCartQuantity`,
                 {
                     method: "PUT",
                     headers: {
@@ -109,7 +110,7 @@ function Cart({
         try {
             const token = localStorage.getItem("token");
             const response = await fetch(
-                "http://13.203.77.175:3000/removeFromCart",
+                `${API_URL}/removeFromCart`,
                 {
                     method: "DELETE",
                     headers: {
@@ -141,7 +142,7 @@ function Cart({
         try {
             const token = localStorage.getItem("token");
             const response = await fetch(
-                "http://13.203.77.175:3000/clearCart",
+                `${API_URL}/clearCart`,
                 {
                     method: "DELETE",
                     headers: {

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "../config";
 
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -11,7 +12,7 @@ function Categories({ onSelectCategory }) {
 
     const getCategories = async () => {
         try {
-            const response = await fetch("http://13.203.77.175:3000/getCategory");
+            const response = await fetch(`${API_URL}/getCategory`);
             const data = await response.json();
             if (data.is_successful) {
                 setCategories(data.data || []);

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "../config";
 
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -42,7 +43,7 @@ function AdminDashboard({
 
     const getCategoryCount = async () => {
         try {
-            const response = await fetch("http://13.203.77.175:3000/getCategory");
+            const response = await fetch(`${API_URL}/getCategory`);
             const data = await response.json();
             if (data.is_successful) {
                 setCategoryCount(data.data.length);
@@ -54,7 +55,7 @@ function AdminDashboard({
 
     const getProductCount = async () => {
         try {
-            const response = await fetch("http://13.203.77.175:3000/getProduct");
+            const response = await fetch(`${API_URL}/getProduct`);
             const data = await response.json();
             if (data.is_successful) {
                 setProductCount(data.data.length);
@@ -66,7 +67,7 @@ function AdminDashboard({
 
     const getUserCount = async () => {
         try {
-            const response = await fetch("http://13.203.77.175:3000/getUsers");
+            const response = await fetch(`${API_URL}/getUsers`);
             const data = await response.json();
             if (data.is_successful) {
                 setUserCount(data.data.length);
@@ -79,7 +80,7 @@ function AdminDashboard({
     const getOrderCount = async () => {
         try {
             const token = localStorage.getItem("token");
-            const response = await fetch("http://13.203.77.175:3000/getOrder", {
+            const response = await fetch(`${API_URL}/getOrder`, {
                 headers: {
                     Authorization: token
                 }
